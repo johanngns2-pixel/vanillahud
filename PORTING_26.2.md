@@ -31,6 +31,18 @@ Metadaten-Server), daher bitte vor dem Mergen lokal `./gradlew build` laufen las
   kompiliert wurde (`Minecraft 26.2 requires Java 25 but Gradle is using 21`,
   aus Loom selbst). Das war ein reiner Gradle-/CI-Konfigurationsfehler, kein
   Problem am portierten Code.
+- **Loom-Plugin-ID gewechselt**: `net.fabricmc.fabric-loom-remap` (für obfuskierte
+  Versionen wie 1.21.11) → `net.fabricmc.fabric-loom` (für unobfuskierte Versionen,
+  Minecraft 26.1+), plus die `mappings loom.officialMojangMappings()`-Zeile
+  entfernt. Zweiter CI-Lauf ist daran gescheitert: `Failed to find official
+  mojang mappings for 26.2` — Mojang liefert ab 26.1 keine Obfuskierungs-Mappings
+  mehr, weil der Code schon unobfuskiert ausgeliefert wird, und die
+  `-remap`-Plugin-Variante versucht trotzdem welche aufzulösen. Bestätigt über
+  https://docs.fabricmc.net/1.21.11/develop/loom (Abschnitt zu den Plugin-IDs)
+  und https://docs.fabricmc.net/26.2/develop/porting/mappings/.
+- `fabric_version` in `gradle.properties` auf `0.154.0+26.2` korrigiert (gegen
+  Modrinth geprüft: existiert, einziges unterstütztes Spiel ist 26.2).
+  `loader_version` (`0.19.3`) bleibt eine ungeprüfte Schätzung.
 
 ## Größte Unsicherheit
 

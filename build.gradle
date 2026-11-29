@@ -1,5 +1,11 @@
 plugins {
-    id 'net.fabricmc.fabric-loom-remap' version '1.14-SNAPSHOT'
+    // Minecraft 26.1+ ships unobfuscated, so Loom uses a different plugin ID
+    // for it ("net.fabricmc.fabric-loom") than for obfuscated versions like
+    // 1.21.11 ("net.fabricmc.fabric-loom-remap"). The "-remap" variant still
+    // tries to resolve official Mojang *obfuscation* mappings, which Mojang
+    // no longer publishes for 26.2 - that's the "Failed to find official
+    // mojang mappings for 26.2" CI failure this fixes.
+    id 'net.fabricmc.fabric-loom' version '1.14-SNAPSHOT'
 }
 
 version = project.mod_version
@@ -11,7 +17,7 @@ repositories { mavenCentral() }
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    mappings loom.officialMojangMappings()
+    // No `mappings` dependency: 26.2 ships unobfuscated, there's nothing to map.
     compileOnly "io.github.llamalad7:mixinextras-common:0.5.0"
     annotationProcessor "io.github.llamalad7:mixinextras-common:0.5.0"
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
