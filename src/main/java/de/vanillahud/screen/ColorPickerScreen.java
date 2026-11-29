@@ -4,7 +4,7 @@ import de.vanillahud.module.Modules;
 import de.vanillahud.setting.Setting;
 import de.vanillahud.util.Colors;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
@@ -83,7 +83,7 @@ public class ColorPickerScreen extends VhScreen {
     }
 
     @Override
-    public void render(GuiGraphics g, int mx, int my, float delta) {
+    public void render(GuiGraphicsExtractor g, int mx, int my, float delta) {
         super.render(g, mx, my, delta);
         g.drawCenteredString(font, title, width / 2, py - 2 < 12 ? 4 : py - 12, 0xFFFFFFFF);
 

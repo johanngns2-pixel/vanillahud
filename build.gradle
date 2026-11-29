@@ -23,8 +23,9 @@ processResources {
     filesMatching('fabric.mod.json') { expand 'version': project.version }
 }
 
-tasks.withType(JavaCompile).configureEach { options.release = 21 }
-java { withSourcesJar(); sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21 }
+// Minecraft 26.2 requires a newer JDK than 1.21.11 did.
+tasks.withType(JavaCompile).configureEach { options.release = 25 }
+java { withSourcesJar(); sourceCompatibility = JavaVersion.VERSION_25; targetCompatibility = JavaVersion.VERSION_25 }
 
 loom {
     runs {

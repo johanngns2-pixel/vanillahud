@@ -2,7 +2,7 @@ package de.vanillahud.module;
 
 import de.vanillahud.setting.Setting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.Item;
 
 /** A module that draws a box on the HUD. Position, scale and colors are configurable. */
@@ -34,7 +34,7 @@ public abstract class HudModule extends Module {
     protected abstract int contentHeight(Minecraft mc);
 
     /** Draw the content with its top-left at (cx, cy) (already translated and scaled). */
-    protected abstract void drawContent(GuiGraphics g, Minecraft mc, int cx, int cy, int color);
+    protected abstract void drawContent(GuiGraphicsExtractor g, Minecraft mc, int cx, int cy, int color);
 
     public int width(Minecraft mc) {
         return Math.max(4, Math.round((contentWidth(mc) + 2 * padding.i()) * scale.f()));
@@ -48,11 +48,11 @@ public abstract class HudModule extends Module {
         return mx >= x && mx <= x + width(mc) && my >= y && my <= y + height(mc);
     }
 
-    public void render(GuiGraphics g, Minecraft mc) {
+    public void render(GuiGraphicsExtractor g, Minecraft mc) {
         render(g, mc, x, y);
     }
 
-    public void render(GuiGraphics g, Minecraft mc, int px, int py) {
+    public void render(GuiGraphicsExtractor g, Minecraft mc, int px, int py) {
         int pad = padding.i();
         int w = contentWidth(mc) + 2 * pad;
         int h = contentHeight(mc) + 2 * pad;

@@ -3,7 +3,7 @@ package de.vanillahud.screen;
 import de.vanillahud.module.HudModule;
 import de.vanillahud.module.Module;
 import de.vanillahud.module.Modules;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -22,7 +22,7 @@ public class HudEditScreen extends VhScreen {
     }
 
     @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
+    public void render(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         super.render(g, mouseX, mouseY, delta);
         g.drawCenteredString(font, "Drag modules  |  Right click: settings  |  Arrow keys: nudge  |  Right Shift / Esc: back", width / 2, 8, 0xFFFFFFFF);
 

@@ -9,7 +9,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.OptionInstance;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
 import net.minecraft.client.gui.components.debug.DebugScreenEntryStatus;
 import net.minecraft.client.renderer.texture.DynamicTexture;
@@ -488,17 +488,17 @@ public final class Features {
             });
         }
 
-        private void px(GuiGraphics g, int x, int y, int w, int h, int c, boolean outl) {
+        private void px(GuiGraphicsExtractor g, int x, int y, int w, int h, int c, boolean outl) {
             if (outl) g.fill(x - 1, y - 1, x + w + 1, y + h + 1, outlineColor.get());
             else g.fill(x, y, x + w, y + h, c);
         }
 
-        private void rect(GuiGraphics g, int x, int y, int w, int h, int c) {
+        private void rect(GuiGraphicsExtractor g, int x, int y, int w, int h, int c) {
             if (outline.value) g.fill(x - 1, y - 1, x + w + 1, y + h + 1, outlineColor.get());
             g.fill(x, y, x + w, y + h, c);
         }
 
-        public void draw(GuiGraphics g, Minecraft mc) {
+        public void draw(GuiGraphicsExtractor g, Minecraft mc) {
             int cx = g.guiWidth() / 2, cy = g.guiHeight() / 2;
             int c = onTarget.value && mc.crosshairPickEntity != null ? targetColor.get() : color.get();
             int t = thickness.i(), s = size.i(), gp = gap.i();
@@ -561,7 +561,7 @@ public final class Features {
             hook(VanillaHudElements.EXPERIENCE_LEVEL, "Hide XP Level");
             hook(VanillaHudElements.INFO_BAR, "Hide XP Bar");
             hook(VanillaHudElements.HELD_ITEM_TOOLTIP, "Hide Held Item Name");
-            hook(VanillaHudElements.STATUS_EFFECTS, "Hide Potion Icons");
+            hook(VanillaHudElements.MOB_EFFECTS, "Hide Potion Icons");
             hook(VanillaHudElements.SCOREBOARD, "Hide Scoreboard");
             hook(VanillaHudElements.BOSS_BAR, "Hide Boss Bars");
             hook(VanillaHudElements.TITLE_AND_SUBTITLE, "Hide Titles");

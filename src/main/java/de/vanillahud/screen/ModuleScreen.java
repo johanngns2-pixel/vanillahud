@@ -4,7 +4,7 @@ import de.vanillahud.module.Category;
 import de.vanillahud.module.Module;
 import de.vanillahud.module.Modules;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.input.KeyEvent;
@@ -126,7 +126,7 @@ public class ModuleScreen extends VhScreen {
     }
 
     @Override
-    public void render(GuiGraphics g, int mx, int my, float delta) {
+    public void render(GuiGraphicsExtractor g, int mx, int my, float delta) {
         super.render(g, mx, my, delta);
         g.drawCenteredString(font, title, width / 2, 8, Theme.I.title.get());
         if (search.getValue().isEmpty() && !search.isFocused()) {

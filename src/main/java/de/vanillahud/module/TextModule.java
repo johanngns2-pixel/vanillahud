@@ -1,7 +1,7 @@
 package de.vanillahud.module;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.Item;
 
 import java.util.List;
@@ -49,7 +49,7 @@ public class TextModule extends HudModule {
     }
 
     @Override
-    protected void drawContent(GuiGraphics g, Minecraft mc, int cx, int cy, int color) {
+    protected void drawContent(GuiGraphicsExtractor g, Minecraft mc, int cx, int cy, int color) {
         int i = 0;
         Integer t = null;
         try {

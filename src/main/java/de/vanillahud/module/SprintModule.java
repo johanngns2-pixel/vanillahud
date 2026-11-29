@@ -2,7 +2,7 @@ package de.vanillahud.module;
 
 import de.vanillahud.setting.Setting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.Items;
 
 /** Toggle sprint / toggle sneak with an optional status text. */
@@ -72,7 +72,7 @@ public class SprintModule extends HudModule {
     }
 
     @Override
-    protected void drawContent(GuiGraphics g, Minecraft mc, int cx, int cy, int color) {
+    protected void drawContent(GuiGraphicsExtractor g, Minecraft mc, int cx, int cy, int color) {
         g.drawString(mc.font, text(mc), cx, cy, color, shadow.value);
     }
 }

@@ -1,0 +1,54 @@
+# Port auf Minecraft 26.2
+
+Dieser Branch portiert den Mod von 1.21.11 auf 26.2. Ich konnte das hier **nicht
+kompilieren oder testen** (diese Sandbox hat keinen Zugriff auf die Fabric-/Mojang-
+Metadaten-Server), daher bitte vor dem Mergen lokal `./gradlew build` laufen lassen.
+
+## Was geändert wurde
+
+- **`HudRenderCallback` → `HudElementRegistry`**: Fabric API hat `HudRenderCallback`
+  in 26.1+ entfernt. `VanillaHudClient.java` registriert die Modul-HUD jetzt über
+  `HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, ...)`, an der
+  gleichen Stelle in der Render-Reihenfolge wie vorher.
+- **`GuiGraphics` → `GuiGraphicsExtractor`**: Laut den offiziellen Fabric-Docs
+  (https://docs.fabricmc.net/26.2/develop/rendering/hud und
+  .../rendering/gui-graphics) heißt die Klasse, die überall zum Zeichnen benutzt
+  wird, in 26.2 `GuiGraphicsExtractor` statt `GuiGraphics`. Das wurde projektweit
+  per Suchen&Ersetzen umgestellt (Typ in allen Screens, Mixins-Callbacks und
+  Modul-`drawContent`-Methoden).
+- **`VanillaHudElements.STATUS_EFFECTS` → `MOB_EFFECTS`**: laut Fabric-API-
+  Portierungs-Guide umbenannt (in `Features.java`, `HudCleaner`).
+- Java-Ziel von 21 auf 25 angehoben (26.2 braucht eine neuere JDK), ebenso
+  `compatibilityLevel` in `vanillahud.mixins.json`.
+- Versionsnummern in `gradle.properties` / `fabric.mod.json` aktualisiert
+  (Loader/Fabric-API-Versionen sind **Schätzungen** — bitte gegen
+  https://modrinth.com/mod/fabric-api/versions (Filter 26.2) prüfen).
+- Einen bereits vorher kaputten, hartkodierten Dateinamen im CI-Workflow
+  (`vanillahud-1.1.0.jar`) auf ein Glob-Pattern umgestellt, damit der Upload-
+  Schritt nach einem Versionswechsel nicht mehr bricht.
+
+## Größte Unsicherheit
+
+Die Methodennamen auf `GuiGraphicsExtractor` selbst habe ich **nicht** angefasst
+(`fill`, `drawString`, `drawCenteredString`, `renderOutline`, `renderItem`,
+`renderItemDecorations`, `blitSprite`, `fillGradient`, `pose()` mit
+`pushMatrix/translate/scale/popMatrix`). Die Fabric-Doku zeigt für das neue
+Zeichnen-Tutorial Namen wie `fill`, `outline`, `horizontalLine`, `verticalLine`,
+`text`, `blit` — es ist nicht zu 100% klar, ob das echte neue Methodennamen sind
+oder nur eine vereinfachte Beschreibung im Tutorial. Falls der Build mit
+"cannot find symbol" bei `drawString`/`renderOutline`/etc. fehlschlägt, sind das
+wahrscheinlich reine Umbenennungen:
+
+| vermutet alt | vermutet neu |
+|---|---|
+| `drawString(...)` | `text(...)` |
+| `renderOutline(...)` | `outline(...)` |
+
+Alles andere (Module-Logik, Settings/Gson, Farb-Utilities, Mixins, Screens
+abseits des Typ-Renames) ist 1:1 aus dem 1.21.11-Code übernommen, der auf `main`
+bereits mit offiziellen Mojang-Mappings kompiliert.
+
+Quellen zu den API-Änderungen:
+- https://docs.fabricmc.net/26.2/develop/rendering/hud
+- https://docs.fabricmc.net/26.2/develop/rendering/gui-graphics
+- https://docs.fabricmc.net/ru_ru/26.2/develop/porting/fabric-api (Breaking-Changes-Liste)

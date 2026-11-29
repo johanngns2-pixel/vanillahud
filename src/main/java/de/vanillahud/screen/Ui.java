@@ -1,7 +1,7 @@
 package de.vanillahud.screen;
 
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -27,12 +27,12 @@ public final class Ui {
         return Component.literal(on ? "ON" : "OFF").withStyle(st -> st.withColor(c));
     }
 
-    public static void button(GuiGraphics g, Font font, int x, int y, int w, int h, Component label, boolean hover, boolean active) {
+    public static void button(GuiGraphicsExtractor g, Font font, int x, int y, int w, int h, Component label, boolean hover, boolean active) {
         button(g, font, x, y, w, h, label, hover, active, 0);
     }
 
     /** bgFlat: optional ARGB override of the flat background (0 = none). */
-    public static void button(GuiGraphics g, Font font, int x, int y, int w, int h, Component label, boolean hover, boolean active, int bgFlat) {
+    public static void button(GuiGraphicsExtractor g, Font font, int x, int y, int w, int h, Component label, boolean hover, boolean active, int bgFlat) {
         if (Theme.flat()) {
             Theme t = Theme.I;
             int bg = !active ? t.btnOff.get() : hover ? t.btnHover.get() : bgFlat != 0 ? bgFlat : t.btn.get();
@@ -46,7 +46,7 @@ public final class Ui {
         g.drawCenteredString(font, label, x + w / 2, y + (h - 8) / 2, active ? 0xFFFFFFFF : 0xFFA0A0A0);
     }
 
-    public static void slider(GuiGraphics g, Font font, int x, int y, int w, int h, Component label, double frac, boolean hover) {
+    public static void slider(GuiGraphicsExtractor g, Font font, int x, int y, int w, int h, Component label, double frac, boolean hover) {
         int hx = x + (int) (frac * (w - 8));
         if (Theme.flat()) {
             Theme t = Theme.I;
@@ -63,7 +63,7 @@ public final class Ui {
     }
 
     /** Dark card with a light top/left and dark bottom/right edge (inventory look). */
-    public static void card(GuiGraphics g, int x, int y, int w, int h, boolean accent) {
+    public static void card(GuiGraphicsExtractor g, int x, int y, int w, int h, boolean accent) {
         Theme t = Theme.I;
         g.fill(x, y, x + w, y + h, t.cardBg.get());
         g.fill(x, y, x + w, y + 1, t.cardLight.get());
@@ -74,7 +74,7 @@ public final class Ui {
     }
 
     /** Small description box next to the mouse. */
-    public static void tooltip(GuiGraphics g, Font font, String text, int mx, int my, int sw, int sh) {
+    public static void tooltip(GuiGraphicsExtractor g, Font font, String text, int mx, int my, int sw, int sh) {
         var lines = font.split(Component.literal(text), 190);
         if (lines.isEmpty()) return;
         int w = 0;
@@ -88,7 +88,7 @@ public final class Ui {
         for (var l : lines) g.drawString(font, l, x, y + 10 * i++, Theme.I.tipText.get(), true);
     }
 
-    public static void scrollbar(GuiGraphics g, int x, int top, int bottom, double scroll, double max, int contentH) {
+    public static void scrollbar(GuiGraphicsExtractor g, int x, int top, int bottom, double scroll, double max, int contentH) {
         if (max <= 0) return;
         int h = bottom - top;
         int barH = Math.max(16, (int) (h * (double) h / contentH));

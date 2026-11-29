@@ -5,7 +5,7 @@ import de.vanillahud.module.Module;
 import de.vanillahud.module.Modules;
 import de.vanillahud.setting.Setting;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.input.KeyEvent;
@@ -99,7 +99,7 @@ public class ModuleSettingsScreen extends VhScreen {
     }
 
     @Override
-    public void render(GuiGraphics g, int mx, int my, float delta) {
+    public void render(GuiGraphicsExtractor g, int mx, int my, float delta) {
         super.render(g, mx, my, delta);
         g.drawCenteredString(font, title, width / 2, 8, Theme.I.title.get());
 
@@ -148,7 +148,7 @@ public class ModuleSettingsScreen extends VhScreen {
         return my >= vTop && my < vBottom && Ui.in(mx, my, left, y, rowW, RH);
     }
 
-    private void drawRow(GuiGraphics g, Setting s, int y, boolean hov) {
+    private void drawRow(GuiGraphicsExtractor g, Setting s, int y, boolean hov) {
         if (s instanceof Setting.Bool b) {
             Component c = Component.literal(b.name + ": ").append(Ui.onOff(b.value));
             Ui.button(g, font, left, y, rowW, RH, c, hov, true);
