@@ -20,8 +20,13 @@ dependencies {
     // No `mappings` dependency: 26.2 ships unobfuscated, there's nothing to map.
     compileOnly "io.github.llamalad7:mixinextras-common:0.5.0"
     annotationProcessor "io.github.llamalad7:mixinextras-common:0.5.0"
-    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    // modImplementation/modApi/modRuntime don't exist on the unobfuscated
+    // "net.fabricmc.fabric-loom" plugin (confirmed by CI: "Could not find
+    // method modImplementation()") - they only make sense when Loom has to
+    // remap mod jars to the local dev mappings, which it no longer does for
+    // 26.1+. Plain `implementation` is correct here.
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 }
 
 processResources {

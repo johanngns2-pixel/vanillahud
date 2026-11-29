@@ -43,6 +43,11 @@ Metadaten-Server), daher bitte vor dem Mergen lokal `./gradlew build` laufen las
 - `fabric_version` in `gradle.properties` auf `0.154.0+26.2` korrigiert (gegen
   Modrinth geprüft: existiert, einziges unterstütztes Spiel ist 26.2).
   `loader_version` (`0.19.3`) bleibt eine ungeprüfte Schätzung.
+- `modImplementation` → `implementation` für `fabric-loader`/`fabric-api`:
+  dritter CI-Lauf ist daran gescheitert (`Could not find method
+  modImplementation()`) — das unobfuskierte Loom-Plugin registriert diese
+  "mod-aware" Konfigurationen gar nicht mehr, weil es nichts mehr zu
+  remappen gibt.
 
 ## Größte Unsicherheit
 
