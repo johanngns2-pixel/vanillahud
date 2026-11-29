@@ -10,6 +10,13 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 25 }
       - uses: gradle/actions/setup-gradle@v4
+      - name: Diagnose lwjgl-freetype
+        run: |
+          mkdir -p /tmp/lg
+          { echo "=== maven-metadata (central)"; curl -sS "https://repo1.maven.org/maven2/org/lwjgl/lwjgl-freetype/maven-metadata.xml"; echo; echo "=== maven-metadata (libraries.minecraft.net)"; curl -sS "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/maven-metadata.xml"; echo; echo "=== version manifest v2"; curl -sS "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json" | grep -o '"id": *"26\.2"[^}]*}' | head -5; } > /tmp/lg/lwjgl-diag.txt 2>&1 || true
+          VJSON=$(curl -sS "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json" | python3 -c "import json,sys; d=json.load(sys.stdin); print(next(v['url'] for v in d['versions'] if v['id']=='26.2'))")
+          echo "=== version json url: $VJSON" >> /tmp/lg/lwjgl-diag.txt
+          curl -sS "$VJSON" | python3 -c "import json,sys; d=json.load(sys.stdin); [print(l['name'], l.get('url','')) for l in d['libraries'] if 'lwjgl' in l['name']]" >> /tmp/lg/lwjgl-diag.txt 2>&1 || true
       - name: Build
         run: gradle build --no-daemon --stacktrace --info > build.log 2>&1
       - name: Smoke test
