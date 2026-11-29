@@ -13,7 +13,15 @@ group = 'de.vanillahud'
 
 base { archivesName = 'vanillahud' }
 
-repositories { mavenCentral() }
+repositories {
+    // Loom is documented to add these itself, but in CI the compileClasspath
+    // resolution for Mojang's LWJGL builds (e.g. lwjgl-freetype:*-mojang-*)
+    // only searched Maven Central and failed, so they're declared explicitly
+    // here too.
+    maven { name = 'Mojang'; url = 'https://libraries.minecraft.net/' }
+    maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+}
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"

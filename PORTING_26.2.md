@@ -48,6 +48,12 @@ Metadaten-Server), daher bitte vor dem Mergen lokal `./gradlew build` laufen las
   modImplementation()`) — das unobfuskierte Loom-Plugin registriert diese
   "mod-aware" Konfigurationen gar nicht mehr, weil es nichts mehr zu
   remappen gibt.
+- Mojang- (`libraries.minecraft.net`) und Fabric-Maven (`maven.fabricmc.net`)
+  explizit zum `repositories`-Block hinzugefügt: vierter CI-Lauf kam bis
+  `compileJava`, scheiterte dann an `Could not find
+  org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3` — laut Fabric-Doku fügt
+  Loom diese Repos selbst hinzu, im CI-Log wurde aber nur Maven Central
+  durchsucht, daher jetzt zur Sicherheit explizit gesetzt.
 
 ## Größte Unsicherheit
 
