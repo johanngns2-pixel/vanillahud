@@ -26,6 +26,11 @@ Metadaten-Server), daher bitte vor dem Mergen lokal `./gradlew build` laufen las
 - Einen bereits vorher kaputten, hartkodierten Dateinamen im CI-Workflow
   (`vanillahud-1.1.0.jar`) auf ein Glob-Pattern umgestellt, damit der Upload-
   Schritt nach einem Versionswechsel nicht mehr bricht.
+- CI-Workflow (`setup-java`) von JDK 21 auf JDK 25 umgestellt: der erste
+  CI-Lauf ist noch gegen JDK 21 gescheitert, bevor überhaupt Java-Code
+  kompiliert wurde (`Minecraft 26.2 requires Java 25 but Gradle is using 21`,
+  aus Loom selbst). Das war ein reiner Gradle-/CI-Konfigurationsfehler, kein
+  Problem am portierten Code.
 
 ## Größte Unsicherheit
 
