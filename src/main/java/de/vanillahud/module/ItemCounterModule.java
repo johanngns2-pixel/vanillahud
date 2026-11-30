@@ -2,7 +2,7 @@ package de.vanillahud.module;
 
 import de.vanillahud.setting.Setting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -113,7 +113,7 @@ public class ItemCounterModule extends HudModule {
     }
 
     @Override
-    protected void drawContent(GuiGraphics g, Minecraft mc, int cx, int cy, int color) {
+    protected void drawContent(GuiGraphicsExtractor g, Minecraft mc, int cx, int cy, int color) {
         int x = cx, y = cy;
         for (Entry e : active(mc)) {
             int tx = x;

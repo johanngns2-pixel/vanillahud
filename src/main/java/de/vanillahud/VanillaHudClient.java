@@ -11,9 +11,11 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.resources.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 public class VanillaHudClient implements ClientModInitializer {
@@ -52,13 +54,21 @@ public class VanillaHudClient implements ClientModInitializer {
 
         ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> Modules.shutdown());
 
-        HudRenderCallback.EVENT.register((graphics, tickCounter) -> {
-            Minecraft mc = Minecraft.getInstance();
-            // our own screens draw the modules themselves; F1 hides the HUD
-            if (mc.options.hideGui || mc.screen instanceof VhScreen) return;
-            for (Module m : Modules.ALL) {
-                if (m.enabled && m instanceof HudModule h) h.render(graphics, mc);
-            }
-        });
+        // HudRenderCallback was removed in Fabric API for 26.1+; HudElementRegistry is the
+        // only way left to draw a custom HUD element. We attach our combined module layer
+        // right before the chat, matching where HudRenderCallback used to run in the render
+        // order. The callback now receives a GuiGraphicsExtractor instead of a GuiGraphics
+        // (see module/HudModule.java and module/Features.java for the knock-on effect of that).
+        HudElementRegistry.attachElementBefore(
+                VanillaHudElements.CHAT,
+                Identifier.fromNamespaceAndPath("vanillahud", "modules"),
+                (graphics, tickCounter) -> {
+                    Minecraft mc = Minecraft.getInstance();
+                    // our own screens draw the modules themselves; F1 hides the HUD
+                    if (mc.options.hideGui || mc.screen instanceof VhScreen) return;
+                    for (Module m : Modules.ALL) {
+                        if (m.enabled && m instanceof HudModule h) h.render(graphics, mc);
+                    }
+                });
     }
 }

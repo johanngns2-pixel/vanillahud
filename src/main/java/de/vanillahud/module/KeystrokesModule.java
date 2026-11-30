@@ -3,7 +3,7 @@ package de.vanillahud.module;
 import de.vanillahud.setting.Setting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.Items;
 
 public class KeystrokesModule extends HudModule {
@@ -36,7 +36,7 @@ public class KeystrokesModule extends HudModule {
         return h;
     }
 
-    private void key(GuiGraphics g, Minecraft mc, int x, int y, int w, int h, String label, boolean down, int color, String sub) {
+    private void key(GuiGraphicsExtractor g, Minecraft mc, int x, int y, int w, int h, String label, boolean down, int color, String sub) {
         g.fill(x, y, x + w, y + h, down ? pressedColor.get() : keyColor.get());
         int c = down ? pressedText.get() : color;
         if (sub == null) {
@@ -48,7 +48,7 @@ public class KeystrokesModule extends HudModule {
     }
 
     @Override
-    protected void drawContent(GuiGraphics g, Minecraft mc, int cx, int cy, int color) {
+    protected void drawContent(GuiGraphicsExtractor g, Minecraft mc, int cx, int cy, int color) {
         int s = size.i(), gp = gap.i();
         var o = mc.options;
         key(g, mc, cx + s + gp, cy, s, s, "W", o.keyUp.isDown(), color, null);

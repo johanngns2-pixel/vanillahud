@@ -2,7 +2,7 @@ package de.vanillahud.module;
 
 import de.vanillahud.setting.Setting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -28,7 +28,7 @@ public class InventoryModule extends HudModule {
     }
 
     @Override
-    protected void drawContent(GuiGraphics g, Minecraft mc, int cx, int cy, int color) {
+    protected void drawContent(GuiGraphicsExtractor g, Minecraft mc, int cx, int cy, int color) {
         if (mc.player == null) return;
         var inv = mc.player.getInventory();
         for (int r = 0; r < rows(); r++) {

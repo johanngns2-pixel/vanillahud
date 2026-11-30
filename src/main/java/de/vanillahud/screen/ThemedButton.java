@@ -1,7 +1,7 @@
 package de.vanillahud.screen;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -66,7 +66,7 @@ public class ThemedButton extends AbstractWidget {
     }
 
     @Override
-    public void renderWidget(GuiGraphics g, int mouseX, int mouseY, float delta) {
+    public void renderWidget(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         Ui.button(g, Minecraft.getInstance().font, getX(), getY(), getWidth(), getHeight(), getMessage(),
                 isHoveredOrFocused(), active, primary ? Theme.I.primary.get() : 0);
     }

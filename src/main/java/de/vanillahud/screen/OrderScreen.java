@@ -2,7 +2,7 @@ package de.vanillahud.screen;
 
 import de.vanillahud.module.Module;
 import de.vanillahud.module.Modules;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -53,7 +53,7 @@ public class OrderScreen extends VhScreen {
         return vTop + i * RH - (int) scroll;
     }
 
-    private void drawRow(GuiGraphics g, Module m, int y, boolean lifted) {
+    private void drawRow(GuiGraphicsExtractor g, Module m, int y, boolean lifted) {
         Ui.card(g, left, y, rowW, RH - 2, m.enabled);
         if (lifted) g.renderOutline(left - 1, y - 1, rowW + 2, RH, 0xFFFFFF55);
         g.renderItem(new ItemStack(m.icon), left + 8, y + 1);
@@ -63,7 +63,7 @@ public class OrderScreen extends VhScreen {
     }
 
     @Override
-    public void render(GuiGraphics g, int mx, int my, float delta) {
+    public void render(GuiGraphicsExtractor g, int mx, int my, float delta) {
         super.render(g, mx, my, delta);
         g.drawCenteredString(font, title, width / 2, 8, Theme.I.title.get());
         g.drawCenteredString(font, "Drag a module up or down to move it", width / 2, 20, 0xFFAAAAAA);
