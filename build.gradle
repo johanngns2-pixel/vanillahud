@@ -17,8 +17,17 @@ repositories {
     // Loom is documented to add these itself, but in CI the compileClasspath
     // resolution for Mojang's LWJGL builds (e.g. lwjgl-freetype:*-mojang-*)
     // only searched Maven Central and failed, so they're declared explicitly
-    // here too.
-    maven { name = 'Mojang'; url = 'https://libraries.minecraft.net/' }
+    // here too. Mojang's CDN at libraries.minecraft.net serves raw jars at
+    // predictable paths but publishes no .pom/maven-metadata.xml for them
+    // (confirmed: that path 404s with "BlobNotFound"), so a plain `maven {}`
+    // repo - which by default insists on metadata first - can't resolve
+    // anything from it. `metadataSources { artifact() }` tells Gradle to
+    // construct the path and fetch the jar directly instead.
+    maven {
+        name = 'Mojang'
+        url = 'https://libraries.minecraft.net/'
+        metadataSources { artifact() }
+    }
     maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
     mavenCentral()
 }

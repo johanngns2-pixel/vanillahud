@@ -54,6 +54,15 @@ Metadaten-Server), daher bitte vor dem Mergen lokal `./gradlew build` laufen las
   org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3` — laut Fabric-Doku fügt
   Loom diese Repos selbst hinzu, im CI-Log wurde aber nur Maven Central
   durchsucht, daher jetzt zur Sicherheit explizit gesetzt.
+- Dem Mojang-Repo-Eintrag `metadataSources { artifact() }` gegeben: direkte
+  Abfrage von Mojangs eigenem Versions-Manifest (`piston-meta.mojang.com`)
+  via CI-Diagnose-Schritt zeigte, dass `lwjgl-freetype-3.4.1-mojang-2.15.0.3`
+  wirklich unter genau der erwarteten `libraries.minecraft.net`-URL liegt
+  (bestätigt über das `downloads.artifact.url`-Feld im Manifest), aber ohne
+  `.pom`/`maven-metadata.xml` (die 404en dort mit `BlobNotFound`). Ein
+  normaler `maven {}`-Eintrag verlangt zuerst Metadaten und scheitert daher;
+  `metadataSources { artifact() }` sagt Gradle, den Pfad direkt zu
+  konstruieren und die Jar-Datei ohne Metadaten zu holen.
 
 ## Größte Unsicherheit
 
