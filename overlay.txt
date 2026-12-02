@@ -1,0 +1,7 @@
+Error: class not found: net.minecraft.client.renderer.texture.OverlayTexture
+======LER
+Error: class not found: net.minecraft.client.renderer.entity.LivingEntityRenderer
+======ARMOR
+Error: class not found: net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer
+======EQ
+Error: class not found: net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer
