@@ -63,6 +63,19 @@ Metadaten-Server), daher bitte vor dem Mergen lokal `./gradlew build` laufen las
   normaler `maven {}`-Eintrag verlangt zuerst Metadaten und scheitert daher;
   `metadataSources { artifact() }` sagt Gradle, den Pfad direkt zu
   konstruieren und die Jar-Datei ohne Metadaten zu holen.
+- **Das half aber auch nicht**: jeder weitere CI-Lauf hat für
+  `org.lwjgl:lwjgl-freetype` weiterhin ausschließlich Maven Central durchsucht,
+  egal welches zusätzliche Repo im Skript stand. Das passt zu einem von Loom
+  selbst gesetzten `exclusiveContent`-Filter, der die Gruppe `org.lwjgl`
+  generell exklusiv auf Maven Central festnagelt (die meisten echten
+  LWJGL-Releases liegen dort normal) — und so ein Filter lässt sich von
+  einem Build-Skript aus nicht einfach durch Hinzufügen weiterer Repos
+  umgehen. Stattdessen jetzt in `build.gradle`: die Jar-Datei direkt beim
+  Konfigurieren (nicht über einen Task, damit sie schon da ist, bevor Loom
+  selbst früh auflöst) von `libraries.minecraft.net` herunterladen und per
+  `resolutionStrategy.dependencySubstitution` gegen genau diese eine
+  Koordinate austauschen (`substitute(module(...)).using(files(...))`) —
+  umgeht die Repository-Auflösung für dieses eine Artefakt komplett.
 
 ## Größte Unsicherheit
 

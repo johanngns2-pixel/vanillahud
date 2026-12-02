@@ -14,22 +14,41 @@ group = 'de.vanillahud'
 base { archivesName = 'vanillahud' }
 
 repositories {
-    // Loom is documented to add these itself, but in CI the compileClasspath
-    // resolution for Mojang's LWJGL builds (e.g. lwjgl-freetype:*-mojang-*)
-    // only searched Maven Central and failed, so they're declared explicitly
-    // here too. Mojang's CDN at libraries.minecraft.net serves raw jars at
-    // predictable paths but publishes no .pom/maven-metadata.xml for them
-    // (confirmed: that path 404s with "BlobNotFound"), so a plain `maven {}`
-    // repo - which by default insists on metadata first - can't resolve
-    // anything from it. `metadataSources { artifact() }` tells Gradle to
-    // construct the path and fetch the jar directly instead.
-    maven {
-        name = 'Mojang'
-        url = 'https://libraries.minecraft.net/'
-        metadataSources { artifact() }
-    }
-    maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
     mavenCentral()
+}
+
+// org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3 is a library of Minecraft
+// 26.2 itself (confirmed via Mojang's own version manifest at
+// piston-meta.mojang.com), served as a raw jar from libraries.minecraft.net,
+// but Loom (for this unobfuscated-plugin / Minecraft version combination)
+// restricts the "org.lwjgl" group to Maven Central only - adding our own
+// repository for it (tried: plain maven{}, then with
+// metadataSources { artifact() }) made no difference; every CI attempt
+// still only ever searched Central and never our repo, across several
+// commits. That's consistent with Loom setting up an `exclusiveContent`
+// filter for org.lwjgl that blocks every other repository outright, which a
+// build script can't simply override by declaring more repositories.
+// Working around it by downloading this one jar directly from Mojang's CDN
+// and substituting it in wherever Gradle would otherwise try (and fail) to
+// resolve it from a repository.
+def lwjglFreetypeGav = 'org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3'
+def lwjglFreetypeJar = new File(layout.buildDirectory.get().asFile, 'mojang-libs/lwjgl-freetype-3.4.1-mojang-2.15.0.3.jar')
+// Downloaded eagerly at configuration time (not via a task) so the file is
+// guaranteed to exist on disk before anything - including Loom's own
+// configuration-time resolution of the `minecraft` configuration - tries to
+// resolve this substitution; a task-based download could run too late.
+if (!lwjglFreetypeJar.exists()) {
+    lwjglFreetypeJar.parentFile.mkdirs()
+    new URL('https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3.jar')
+        .openStream().withCloseable { input -> lwjglFreetypeJar.withOutputStream { output -> output << input } }
+}
+configurations.all {
+    resolutionStrategy.dependencySubstitution {
+        substitute(module(lwjglFreetypeGav)).using(files(lwjglFreetypeJar)).because(
+            'Mojang does not publish a .pom/maven-metadata.xml for this build, and Loom' +
+            ' restricts the org.lwjgl group to Maven Central, so it can never resolve' +
+            ' from a repository here - see the comment above this block.')
+    }
 }
 
 dependencies {
