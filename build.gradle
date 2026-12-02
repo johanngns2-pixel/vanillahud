@@ -44,7 +44,11 @@ if (!lwjglFreetypeJar.exists()) {
 }
 configurations.all {
     resolutionStrategy.dependencySubstitution {
-        substitute(module(lwjglFreetypeGav)).using(files(lwjglFreetypeJar)).because(
+        // using() only accepts a ComponentSelector, not a bare FileCollection
+        // (confirmed by CI: "No signature of method ... using() is applicable
+        // for argument types: (DefaultConfigurableFileCollection)") - wrap the
+        // file dependency with variant() instead.
+        substitute(module(lwjglFreetypeGav)).using(variant(files(lwjglFreetypeJar)) {}).because(
             'Mojang does not publish a .pom/maven-metadata.xml for this build, and Loom' +
             ' restricts the org.lwjgl group to Maven Central, so it can never resolve' +
             ' from a repository here - see the comment above this block.')

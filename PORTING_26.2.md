@@ -74,8 +74,10 @@ Metadaten-Server), daher bitte vor dem Mergen lokal `./gradlew build` laufen las
   Konfigurieren (nicht über einen Task, damit sie schon da ist, bevor Loom
   selbst früh auflöst) von `libraries.minecraft.net` herunterladen und per
   `resolutionStrategy.dependencySubstitution` gegen genau diese eine
-  Koordinate austauschen (`substitute(module(...)).using(files(...))`) —
-  umgeht die Repository-Auflösung für dieses eine Artefakt komplett.
+  Koordinate austauschen — umgeht die Repository-Auflösung für dieses eine
+  Artefakt komplett. `using(files(...))` direkt hat nicht funktioniert
+  (laut CI akzeptiert `using()` nur einen `ComponentSelector`, keine nackte
+  `FileCollection`); korrekt ist `using(variant(files(...)) {})`.
 
 ## Größte Unsicherheit
 
